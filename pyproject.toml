@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gitxray"
+version = "0.1.0"
+description = "Zero-dependency Git repository X-ray: bug hotspots, bus-factor silos, temporal coupling, and commit health."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [
+    { name = "[Your Name]" }
+]
+keywords = ["git", "code-health", "hotspots", "bus-factor", "static-analysis", "cli", "devops"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.urls]
+Homepage = "https://github.com/[your-username]/gitxray"
+Repository = "https://github.com/[your-username]/gitxray"
+Issues = "https://github.com/[your-username]/gitxray/issues"
+
+[project.scripts]
+gitxray = "gitxray.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
