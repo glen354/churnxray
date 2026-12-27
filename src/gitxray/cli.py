@@ -13,6 +13,7 @@ from .analyzer import DEFAULT_EXCLUDES, analyze_repository
 from .git_parser import GitError, get_repo_name, get_tracked_files_loc, parse_commits, verify_repo
 from .render_cli import render_cli
 from .render_html import render_html
+from .render_markdown import render_markdown
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -59,6 +60,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--no-default-excludes",
         action="store_true",
         help="Do not skip default lockfiles, minified bundles, and binary assets.",
+    )
+    parser.add_argument(
+        "--format",
+        choices=("cli", "markdown"),
+        default="cli",
+        help="Terminal output format (default: cli).",
+    )
+    parser.add_argument(
+        "--markdown",
+        default=None,
+        help="Write a GitHub-Flavored Markdown report to the given path.",
     )
     parser.add_argument(
         "--html",
@@ -121,8 +133,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         min_commits=max(1, args.min_commits),
     )
 
-    use_color = False if args.no_color else None
-    print(render_cli(report, use_color=use_color))
+   if args.format == "markdown":
+        print(render_markdown(report))
+    else:
+     use_color = False if args.no_color else None
+        print(render_cli(report, use_color=use_color))
 
     if args.json:
         out_json = Path(args.json)
@@ -135,6 +150,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         out_html.parent.mkdir(parents=True, exist_ok=True)
         out_html.write_text(render_html(report), encoding="utf-8")
         print(f"Saved HTML dashboard to {out_html}")
+
+    if args.markdown:
+        out_md = Path(args.markdown)
+        out_md.parent.mkdir(parents=True, exist_ok=True)
+        out_md.write_text(render_markdown(report), encoding="utf-8")
+        print(f"Saved Markdown report to {out_md}")
 
     if args.fail_over is not None and report.max_risk() > args.fail_over:
         print(
