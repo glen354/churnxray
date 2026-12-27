@@ -25,6 +25,12 @@ Static analyzers look at *one snapshot* of your code. `gitxray` analyzes *how yo
 ## Installation
 
 Requires **Python 3.9+** and `git`. Zero external packages required.
+```bash
+pip install git+https://github.com/glen354/gitxray.git
+```
+
+Or install from source:
+
 
 ```bash
 git clone https://github.com/glen354/gitxray.git
@@ -80,6 +86,20 @@ Recommended Actions
 
 ---
 
+## Why use `gitxray` over plain `git log`?
+
+| Capability | `gitxray` | Plain `git log` | Heavy SaaS Tools |
+| :--- | :--- | :--- | :--- |
+| **Hotspots** | Built-in (`churn × complexity` risk score) | Manual scripting | Yes (paid) |
+| **Bus Factor / Silos** | Automatic single-owner detection (`>= 80%`) | Manual author counting | Yes (paid) |
+| **Temporal Coupling** | Automatic co-change pair detection | Not available | Some (paid) |
+| **Commit Health** | Size, giant commits, rhythm & `A`–`F` grade | Raw commit history only | Yes (paid) |
+| **Offline HTML Dashboard** | Zero-CDN single-file interactive report | None | Cloud-only |
+| **CI Quality Gate** | `--json` & `--fail-over <score>` exit code | Custom CI script needed | Complex setup |
+
+---
+
+
 ## CLI Options
 
 | Flag | Description | Default |
@@ -98,6 +118,37 @@ Recommended Actions
 | `--version` | Show version and exit | — |
 
 ---
+
+## GitHub Actions Integration
+
+Add a quality gate to any repository by creating `.github/workflows/gitxray.yml`:
+
+```yaml
+name: gitxray
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  xray:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install gitxray
+        run: pip install git+https://github.com/glen354/gitxray.git
+
+      - name: Run hotspot quality gate
+        run: gitxray . --fail-over 85
+```
+
+---
+
 
 ## Architecture
 
