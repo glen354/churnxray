@@ -133,10 +133,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         min_commits=max(1, args.min_commits),
     )
 
-   if args.format == "markdown":
+    if args.format == "markdown":
         print(render_markdown(report))
     else:
-     use_color = False if args.no_color else None
+        use_color = False if args.no_color else None
         print(render_cli(report, use_color=use_color))
 
     if args.json:
