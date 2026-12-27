@@ -1,4 +1,4 @@
-# gitxray
+# churnxray
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue.svg)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero-brightgreen.svg)](#installation)
@@ -6,6 +6,8 @@
 
 **X-ray your Git repository in seconds.**  
 `gitxray` is a **zero-dependency** Python CLI that turns raw Git history into actionable engineering insights: **bug hotspots**, **bus-factor silos**, **hidden temporal coupling**, and **commit health**.
+
+> **Note:** The repository is now named **churnxray**; the installed CLI command name remains `gitxray` for backwards compatibility.
 
 ---
 
@@ -26,15 +28,15 @@ Static analyzers look at *one snapshot* of your code. `gitxray` analyzes *how yo
 
 Requires **Python 3.9+** and `git`. Zero external packages required.
 ```bash
-pip install git+https://github.com/glen354/gitxray.git
+pip install git+https://github.com/glen354/churnxray.git
 ```
 
 Or install from source:
 
 
 ```bash
-git clone https://github.com/glen354/gitxray.git
-cd gitxray
+git clone https://github.com/glen354/churnxray.git
+cd churnxray
 pip install -e .
 ```
 
@@ -57,6 +59,10 @@ gitxray . --since "6 months ago" --html report.html
 
 # Export JSON and enforce a CI risk gate (exit code 2 if max risk > 85)
 gitxray . --json report.json --fail-over 85
+
+# Generate a PR-ready Markdown report (stdout or file)
+gitxray . --format markdown
+gitxray . --markdown report.md
 ```
 
 ### Example Terminal Output
@@ -113,6 +119,8 @@ Recommended Actions
 | `--no-default-excludes` | Include lockfiles, minified bundles, and binary assets | `false` |
 | `--html <file>` | Write a standalone offline HTML dashboard | none |
 | `--json <file>` | Write structured JSON output | none |
+| `--format markdown` | Print a PR-ready Markdown report to stdout | `text` |
+| `--markdown <file>` | Write a PR-ready Markdown report to a file | none |
 | `--fail-over <score>` | Exit with code `2` if any hotspot risk score exceeds value | none |
 | `--no-color` | Disable ANSI colors in terminal output | `false` |
 | `--version` | Show version and exit | — |
@@ -141,7 +149,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install gitxray
-        run: pip install git+https://github.com/glen354/gitxray.git
+        run: pip install git+https://github.com/glen354/churnxray.git
 
       - name: Run hotspot quality gate
         run: gitxray . --fail-over 85
